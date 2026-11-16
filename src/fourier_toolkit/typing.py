@@ -1,9 +1,11 @@
 # This module defines types used throughout the codebase.
 
-from __future__ import annotations
-
 import collections.abc as cabc
+import importlib
 import typing as typ
+
+import jaxtyping as jt
+import numpy as np
 
 __all__ = [
     "ArrayC",
@@ -20,42 +22,6 @@ __all__ = [
 ]
 
 
-# Data Types ===================================================================
-class DType:
-    """
-    Data type objects used as `dtype` specifiers in functions and methods.
-    """
-
-    pass
-
-
-class int32(DType):
-    pass
-
-
-class int64(DType):
-    pass
-
-
-class float32(DType):
-    pass
-
-
-class float64(DType):
-    pass
-
-
-class complex64(DType):
-    pass
-
-
-class complex128(DType):
-    pass
-
-
-DTypeT = typ.TypeVar("DTypeT", bound=DType)
-
-
 # Array NameSpace ==============================================================
 @typ.runtime_checkable
 class ArrayNameSpace(typ.Protocol):
@@ -67,44 +33,40 @@ class ArrayNameSpace(typ.Protocol):
 
     def __array_namespace_info__(self) -> typ.Any: ...
 
-    int32: type[int32]
-    int64: type[int64]
-    float32: type[float32]
-    float64: type[float64]
-    complex64: type[complex64]
-    complex128: type[complex128]
 
+# Data Types ===================================================================
+DType = jt.Shaped
 
-@typ.runtime_checkable
-class Array(typ.Protocol[DTypeT]):
-    """
-    Array-API-compatible array.
-    """
-
-    dtype: DTypeT
-    device: typ.Any
-    ndim: int
-    shape: tuple[int, ...]
-    size: int
-
-    def __array_namespace__(
-        self,
-        *,
-        api_version: str | None = None,
-    ) -> ArrayNameSpace: ...
+# Array Types ==================================================================
+Array = np.ndarray
+try:
+    cp = importlib.import_module("cupy")
+    Array = Array | cp.ndarray
+except ModuleNotFoundError:
+    pass
+try:
+    torch = importlib.import_module("torch")
+    Array = Array | torch.Tensor
+except ModuleNotFoundError:
+    pass
+try:
+    jax = importlib.import_module("jax")
+    Array = Array | jax.Array
+except ModuleNotFoundError:
+    pass
 
 
 ArrayR = typ.Union[
-    Array[float32],
-    Array[float64],
+    jt.Float32[Array, "..."],
+    jt.Float64[Array, "..."],
 ]
 """
 Array-API-compatible array of dtype float[32,64].
 """
 
 ArrayC = typ.Union[
-    Array[complex64],
-    Array[complex128],
+    jt.Complex64[Array, "..."],
+    jt.Complex128[Array, "..."],
 ]
 """
 Array-API-compatible array of dtype complex[64,128].
