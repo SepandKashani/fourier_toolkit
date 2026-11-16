@@ -13,6 +13,7 @@ dependencies = [
     "array-api-compat>=1,<2",
     "array-api-extra>=0,<1",
     "finufft>=2.2,<3",
+    "jaxtyping>=0.3,<1",
     "numpy>=1.26,<3",
     "opt-einsum>=3,<4",
 ]
