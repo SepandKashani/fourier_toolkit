@@ -49,8 +49,8 @@ dev = [
     { include-group = "test" },
     "ipython",
     "prek",
-    "ruff>=0,<1",
-    "ty>=0,<1",
+    "ruff",
+    "ty",
 ]
 
 [tool.hatch.version]
