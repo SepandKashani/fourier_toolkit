@@ -48,7 +48,7 @@ dev = [
     { include-group = "doc" },
     { include-group = "test" },
     "ipython",
-    "pre-commit>=4,<5",
+    "prek",
     "ruff>=0,<1",
     "ty>=0,<1",
 ]

@@ -1,3 +1,5 @@
+# run `prek update` periodically to update SW revisions
+
 fail_fast: true
 repos:
   - repo: https://github.com/astral-sh/uv-pre-commit

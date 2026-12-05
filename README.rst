@@ -27,7 +27,7 @@ Setup
    git clone https://github.com/SepandKashani/fourier_toolkit.git
    cd fourier_toolkit/
    uv sync --group dev
-   uv run pre-commit install
+   uv run prek install
 
    # run test suite
    uv run pytest -v
