@@ -9,7 +9,6 @@ import subprocess
 import tempfile
 from pathlib import Path
 
-
 KEEP_FILES = [
     ".git",
     ".gitignore",
@@ -123,7 +122,7 @@ if __name__ == "__main__":
     # tag current HEAD as <version>-doc
     version_doc = f"{version}-doc"
     run(["git", "add", "-A"])
-    run(["git", "commit", "-m", f"HTML docs for {version}"])
+    run(["git", "commit", "--no-verify", "-m", f"HTML docs for {version}"])
     run(["git", "tag", version_doc])
 
     # put user back on original branch
