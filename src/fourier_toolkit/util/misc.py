@@ -1,3 +1,4 @@
+import functools
 import importlib.resources as ir
 import warnings
 from collections import namedtuple
@@ -59,6 +60,7 @@ def cast_warn(x: ftkt.ArrayRC, dtype: ftkt.DType) -> ftkt.ArrayRC:
     return y
 
 
+@functools.cache
 def next_fast_len(n: int) -> int:
     """
     Find a good FFT size.
