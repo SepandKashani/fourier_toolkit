@@ -13,7 +13,6 @@ The API is tested against the following array backends, unless noted otherwise:
 - `NumPy <https://numpy.org/doc/stable/>`_
 - `CuPy <https://docs.cupy.dev/en/latest/>`_
 - `JAX <https://docs.jax.dev/en/latest/>`_ (CPU + GPU)
-- `PyTorch <https://pytorch.org/docs/stable>`_ (CPU + GPU)
 
 
 Array Types
