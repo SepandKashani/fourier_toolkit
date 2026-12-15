@@ -47,7 +47,7 @@ class U2UPrimitive(hijax.HiPrim):
         super().__init__()
 
     def expand(self, w: ftkt.ArrayC) -> ftkt.ArrayC:
-        from .generic import _u2u as generic_u2u
+        from ._generic import _u2u as generic_u2u
 
         z = generic_u2u(
             self.x_spec,
@@ -77,7 +77,7 @@ class U2UPrimitive(hijax.HiPrim):
         res: None,
         v: ftkt.ArrayC,
     ) -> tuple[ftkt.ArrayC]:
-        from .generic import _u2u as generic_u2u
+        from ._generic import _u2u as generic_u2u
 
         # vjp() computes (A^{\transpose} z), not (A^{\adjoint} z) ...
         z = generic_u2u(

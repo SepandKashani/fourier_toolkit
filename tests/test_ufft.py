@@ -6,7 +6,7 @@ import scipy.signal as sps
 import fourier_toolkit.typing as ftkt
 import fourier_toolkit.util as ftku
 from fourier_toolkit import u2u  # test as exposed to user
-from fourier_toolkit.ufft.generic import _CZT
+from fourier_toolkit.ufft._generic import _CZT
 from fourier_toolkit.util.metric import fp_atol
 
 from . import conftest as ct

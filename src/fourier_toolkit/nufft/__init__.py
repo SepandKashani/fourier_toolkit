@@ -117,9 +117,9 @@ def nu2nu(
     # ------------------------------------------------------------------------
 
     if aac.is_jax_array(w):
-        from . import jax as namespace
+        from . import _jax as namespace
     else:
-        from . import generic as namespace
+        from . import _generic as namespace
 
     z = namespace._nu2nu(x, v, w, isign, eps, finufft_kwargs)
     return z

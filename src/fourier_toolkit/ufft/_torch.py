@@ -10,7 +10,7 @@ def _u2u(
     w: ftkt.ArrayC,
     isign: ExponentSign,
 ) -> ftkt.ArrayC:
-    from .generic import _u2u as generic_u2u
+    from ._generic import _u2u as generic_u2u
 
     z = generic_u2u(x_spec, v_spec, w, isign)
     return z

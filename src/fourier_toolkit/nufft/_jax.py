@@ -76,7 +76,7 @@ class NU2NUPrimitive(hijax.HiPrim):
             v: jbc.Buffer,
             w: jbc.Buffer,
         ):
-            from .generic import _nu2nu as generic_nu2nu
+            from ._generic import _nu2nu as generic_nu2nu
 
             device_type, _ = x.__dlpack_device__()
             match device_type:
