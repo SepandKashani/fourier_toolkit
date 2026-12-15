@@ -26,7 +26,7 @@ Setup
    # developer install
    git clone https://github.com/SepandKashani/fourier_toolkit.git
    cd fourier_toolkit/
-   uv sync --group dev
+   uv sync --group dev_cpu  # or `dev_gpu`
    uv run prek install
 
    # run test suite
