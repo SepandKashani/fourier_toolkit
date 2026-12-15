@@ -5,11 +5,11 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>fourier_toolkit.nufft &#8212; Fourier Toolkit 0.4.9 documentation</title>
+    <title>fourier_toolkit.nufft &#8212; Fourier Toolkit 0.4.10.dev10 documentation</title>
     <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../../_static/bizstyle.css?v=5283bb3d" />
     
-    <script src="../../_static/documentation_options.js?v=ebe9904d"></script>
+    <script src="../../_static/documentation_options.js?v=487123d5"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/bizstyle.js"></script>
@@ -29,7 +29,7 @@
         <li class="right" >
           <a href="../../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../../index.html">Fourier Toolkit 0.4.9 documentation</a> &#187;</li>
+        <li class="nav-item nav-item-0"><a href="../../index.html">Fourier Toolkit 0.4.10.dev10 documentation</a> &#187;</li>
           <li class="nav-item nav-item-1"><a href="../index.html" accesskey="U">Module code</a> &#187;</li>
         <li class="nav-item nav-item-this"><a href="">fourier_toolkit.nufft</a></li> 
       </ul>
@@ -133,8 +133,6 @@
 <span class="sd">        + :py:func:`~jax.vmap`, but only over (`w`,) for efficiency reasons.</span>
 <span class="sd">        + :py:func:`~jax.jvp`, but (`x`, `v`) are currently not differentiable.</span>
 <span class="sd">        + :py:func:`~jax.vjp`, but (`x`, `v`) are currently not differentiable.</span>
-
-<span class="sd">      - [PyTorch] currently not supported.</span>
 <span class="sd">    """</span>
     <span class="k">assert</span> <span class="n">ftku</span><span class="o">.</span><span class="n">is_complex</span><span class="p">(</span><span class="n">w</span><span class="p">)</span>
     <span class="n">xp</span> <span class="o">=</span> <span class="n">aac</span><span class="o">.</span><span class="n">array_namespace</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
@@ -162,9 +160,9 @@
     <span class="c1"># ------------------------------------------------------------------------</span>
 
     <span class="k">if</span> <span class="n">aac</span><span class="o">.</span><span class="n">is_jax_array</span><span class="p">(</span><span class="n">w</span><span class="p">):</span>
-        <span class="kn">from</span><span class="w"> </span><span class="nn">.</span><span class="w"> </span><span class="kn">import</span> <span class="n">jax</span> <span class="k">as</span> <span class="n">namespace</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">.</span><span class="w"> </span><span class="kn">import</span> <span class="n">_jax</span> <span class="k">as</span> <span class="n">namespace</span>
     <span class="k">else</span><span class="p">:</span>
-        <span class="kn">from</span><span class="w"> </span><span class="nn">.</span><span class="w"> </span><span class="kn">import</span> <span class="n">generic</span> <span class="k">as</span> <span class="n">namespace</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">.</span><span class="w"> </span><span class="kn">import</span> <span class="n">_generic</span> <span class="k">as</span> <span class="n">namespace</span>
 
     <span class="n">z</span> <span class="o">=</span> <span class="n">namespace</span><span class="o">.</span><span class="n">_nu2nu</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">v</span><span class="p">,</span> <span class="n">w</span><span class="p">,</span> <span class="n">isign</span><span class="p">,</span> <span class="n">eps</span><span class="p">,</span> <span class="n">finufft_kwargs</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">z</span></div>
@@ -249,8 +247,6 @@
 <span class="sd">        + :py:func:`~jax.vmap`, but only over (`w`,) for efficiency reasons.</span>
 <span class="sd">        + :py:func:`~jax.jvp`, but (`x`,) is currently not differentiable.</span>
 <span class="sd">        + :py:func:`~jax.vjp`, but (`x`,) is currently not differentiable.</span>
-
-<span class="sd">      - [PyTorch] currently not supported.</span>
 <span class="sd">    """</span>
     <span class="k">assert</span> <span class="n">ftku</span><span class="o">.</span><span class="n">is_complex</span><span class="p">(</span><span class="n">w</span><span class="p">)</span>
     <span class="n">xp</span> <span class="o">=</span> <span class="n">aac</span><span class="o">.</span><span class="n">array_namespace</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
@@ -346,8 +342,6 @@
 <span class="sd">        + :py:func:`~jax.vmap`, but only over (`w`,) for efficiency reasons.</span>
 <span class="sd">        + :py:func:`~jax.jvp`, but (`v`,) is currently not differentiable.</span>
 <span class="sd">        + :py:func:`~jax.vjp`, but (`v`,) is currently not differentiable.</span>
-
-<span class="sd">      - [PyTorch] currently not supported.</span>
 <span class="sd">    """</span>
     <span class="k">assert</span> <span class="n">ftku</span><span class="o">.</span><span class="n">is_complex</span><span class="p">(</span><span class="n">w</span><span class="p">)</span>
     <span class="n">xp</span> <span class="o">=</span> <span class="n">aac</span><span class="o">.</span><span class="n">array_namespace</span><span class="p">(</span><span class="n">v</span><span class="p">)</span>
@@ -455,7 +449,7 @@
         <li class="right" >
           <a href="../../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../../index.html">Fourier Toolkit 0.4.9 documentation</a> &#187;</li>
+        <li class="nav-item nav-item-0"><a href="../../index.html">Fourier Toolkit 0.4.10.dev10 documentation</a> &#187;</li>
           <li class="nav-item nav-item-1"><a href="../index.html" >Module code</a> &#187;</li>
         <li class="nav-item nav-item-this"><a href="">fourier_toolkit.nufft</a></li> 
       </ul>
