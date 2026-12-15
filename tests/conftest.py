@@ -44,30 +44,6 @@ def array_backend_cases():
     except ModuleNotFoundError:
         pass
 
-    # PyTorch: CPU + GPU -------------------------------------------------------
-    try:
-        torch = importlib.import_module("torch")
-        torch_xp = aac.array_namespace(torch.asarray([0.0]))
-        yield pytest.param(
-            ArrayBackend(
-                name="torch-cpu",
-                xp=torch_xp,
-                device="cpu",
-            ),
-            id="torch-cpu",
-        )
-        if torch.cuda.is_available():
-            yield pytest.param(
-                ArrayBackend(
-                    name="torch-cuda",
-                    xp=torch_xp,
-                    device="cuda",
-                ),
-                id="torch-cuda",
-            )
-    except ModuleNotFoundError:
-        pass
-
     # JAX: CPU + GPU -----------------------------------------------------------
     try:
         jax = importlib.import_module("jax")

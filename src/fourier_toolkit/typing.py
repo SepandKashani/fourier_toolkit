@@ -45,11 +45,6 @@ try:
 except ModuleNotFoundError:
     pass
 try:
-    torch = importlib.import_module("torch")
-    Array = Array | torch.Tensor
-except ModuleNotFoundError:
-    pass
-try:
     jax = importlib.import_module("jax")
     Array = Array | jax.Array
 except ModuleNotFoundError:

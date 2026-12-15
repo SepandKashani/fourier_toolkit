@@ -89,8 +89,7 @@ class TestNU2NU(NUFFTMixin):
     ):
         # can JIT nu2nu() calls.
         is_jax = array_backend.name.startswith("jax-")
-        is_torch = array_backend.name.startswith("torch-")
-        if not (is_jax or is_torch):
+        if not is_jax:
             pytest.skip()
 
         w, z_gt = self._generate_io(x_m, v_n, isign, dtype, stack_shape)
@@ -107,11 +106,6 @@ class TestNU2NU(NUFFTMixin):
             import jax
 
             nu2nu_jit = jax.jit(nu2nu, static_argnums=(3, 4, 5))
-        elif is_torch:
-            import torch
-
-            nu2nu_jit = torch.compile(nu2nu)
-            # we don't use any torch.compile() options on purpose: user can tune those if/when needed. (If JAX tests work, then we expect the same of PyTorch.)
         else:
             raise ValueError("Unknown case encountered.")
 
@@ -138,8 +132,7 @@ class TestNU2NU(NUFFTMixin):
         #
         # We explicitly test that implicit stacks not specified to vmap() work too.
         is_jax = array_backend.name.startswith("jax-")
-        is_torch = array_backend.name.startswith("torch-")
-        if not (is_jax or is_torch):
+        if not is_jax:
             pytest.skip()
 
         stack_size_extra = 7
@@ -173,14 +166,6 @@ class TestNU2NU(NUFFTMixin):
                         in_axes=in_axes,
                         out_axes=idx_out,
                     )
-                elif is_torch:
-                    import torch
-
-                    nu2nu_vmap = torch.vmap(
-                        nu2nu,
-                        in_dims=in_axes,
-                        out_dims=idx_out,
-                    )
                 else:
                     raise ValueError("Unknown case encountered.")
 
@@ -211,8 +196,7 @@ class TestNU2NU(NUFFTMixin):
         # so nu2nu() JVP is just linear in `w` -> jvp(nu2nu,(x,v,w),(xt,vt,wt)) == [nu2nu(x,v,w), nu2nu(x,v,wt)] {w does not matter}
 
         is_jax = array_backend.name.startswith("jax-")
-        is_torch = array_backend.name.startswith("torch-")
-        if not (is_jax or is_torch):
+        if not is_jax:
             pytest.skip()
 
         primal, primal_out_gt = self._generate_io(x_m, v_n, isign, dtype, stack_shape)
@@ -242,14 +226,6 @@ class TestNU2NU(NUFFTMixin):
                 (x_m, v_n, primal),
                 (xt_m, vt_n, tangent),
             )
-        elif is_torch:
-            import torch
-
-            primal_out, tangent_out = torch.func.jvp(
-                _nu2nu,
-                (x_m, v_n, primal),
-                (xt_m, vt_n, tangent),
-            )
         else:
             raise ValueError("Unknown case encountered.")
 
@@ -275,8 +251,7 @@ class TestNU2NU(NUFFTMixin):
         # can VJP nu2nu() calls.
 
         is_jax = array_backend.name.startswith("jax-")
-        is_torch = array_backend.name.startswith("torch-")
-        if not (is_jax or is_torch):
+        if not is_jax:
             pytest.skip()
 
         primal, primal_out_gt = self._generate_io(x_m, v_n, isign, dtype, stack_shape)
@@ -304,11 +279,6 @@ class TestNU2NU(NUFFTMixin):
             import jax
 
             primal_out, f_vjp = jax.vjp(_nu2nu, x_m, v_n, primal)
-            (xt_m, vt_n, cotangent_out) = f_vjp(cotangent)
-        elif is_torch:
-            import torch.func
-
-            primal_out, f_vjp = torch.func.vjp(_nu2nu, x_m, v_n, primal)
             (xt_m, vt_n, cotangent_out) = f_vjp(cotangent)
         else:
             raise ValueError("Unknown case encountered.")
@@ -426,8 +396,7 @@ class TestNU2U(NUFFTMixin):
     ):
         # can JIT nu2u() calls.
         is_jax = array_backend.name.startswith("jax-")
-        is_torch = array_backend.name.startswith("torch-")
-        if not (is_jax or is_torch):
+        if not is_jax:
             pytest.skip()
 
         w, z_gt = self._generate_io(x_m, v_spec, isign, dtype, stack_shape)
@@ -443,11 +412,6 @@ class TestNU2U(NUFFTMixin):
             import jax
 
             nu2u_jit = jax.jit(nu2u, static_argnums=(1, 3, 4, 5))
-        elif is_torch:
-            import torch
-
-            nu2u_jit = torch.compile(nu2u)
-            # we don't use any torch.compile() options on purpose: user can tune those if/when needed. (If JAX tests work, then we expect the same of PyTorch.)
         else:
             raise ValueError("Unknown case encountered.")
 
@@ -558,8 +522,7 @@ class TestU2NU(NUFFTMixin):
     ):
         # can JIT u2nu() calls.
         is_jax = array_backend.name.startswith("jax-")
-        is_torch = array_backend.name.startswith("torch-")
-        if not (is_jax or is_torch):
+        if not is_jax:
             pytest.skip()
 
         w, z_gt = self._generate_io(x_spec, v_n, isign, dtype, stack_shape)
@@ -575,11 +538,6 @@ class TestU2NU(NUFFTMixin):
             import jax
 
             u2nu_jit = jax.jit(u2nu, static_argnums=(0, 3, 4, 5))
-        elif is_torch:
-            import torch
-
-            u2nu_jit = torch.compile(u2nu)
-            # we don't use any torch.compile() options on purpose: user can tune those if/when needed. (If JAX tests work, then we expect the same of PyTorch.)
         else:
             raise ValueError("Unknown case encountered.")
 

@@ -88,8 +88,6 @@ def nu2nu(
         + :py:func:`~jax.vmap`, but only over (`w`,) for efficiency reasons.
         + :py:func:`~jax.jvp`, but (`x`, `v`) are currently not differentiable.
         + :py:func:`~jax.vjp`, but (`x`, `v`) are currently not differentiable.
-
-      - [PyTorch] currently not supported.
     """
     assert ftku.is_complex(w)
     xp = aac.array_namespace(x)
@@ -201,8 +199,6 @@ def nu2u(
         + :py:func:`~jax.vmap`, but only over (`w`,) for efficiency reasons.
         + :py:func:`~jax.jvp`, but (`x`,) is currently not differentiable.
         + :py:func:`~jax.vjp`, but (`x`,) is currently not differentiable.
-
-      - [PyTorch] currently not supported.
     """
     assert ftku.is_complex(w)
     xp = aac.array_namespace(x)
@@ -295,8 +291,6 @@ def u2nu(
         + :py:func:`~jax.vmap`, but only over (`w`,) for efficiency reasons.
         + :py:func:`~jax.jvp`, but (`v`,) is currently not differentiable.
         + :py:func:`~jax.vjp`, but (`v`,) is currently not differentiable.
-
-      - [PyTorch] currently not supported.
     """
     assert ftku.is_complex(w)
     xp = aac.array_namespace(v)

@@ -157,8 +157,7 @@ class TestU2U:
     ):
         # can JIT u2u() calls.
         is_jax = array_backend.name.startswith("jax-")
-        is_torch = array_backend.name.startswith("torch-")
-        if not (is_jax or is_torch):
+        if not is_jax:
             pytest.skip()
 
         w, z_gt = self._generate_io(x_spec, v_spec, isign, dtype, stack_shape)
@@ -171,11 +170,6 @@ class TestU2U:
             import jax
 
             u2u_jit = jax.jit(u2u, static_argnums=(0, 1, 3))
-        elif is_torch:
-            import torch
-
-            u2u_jit = torch.compile(u2u)
-            # we don't use any torch.compile() options on purpose: user can tune those if/when needed. (If JAX tests work, then we expect the same of PyTorch.)
         else:
             raise ValueError("Unknown case encountered.")
 
@@ -200,8 +194,7 @@ class TestU2U:
         #
         # We explicitly test that implicit stacks not specified to vmap() work too.
         is_jax = array_backend.name.startswith("jax-")
-        is_torch = array_backend.name.startswith("torch-")
-        if not (is_jax or is_torch):
+        if not is_jax:
             pytest.skip()
 
         stack_size_extra = 7
@@ -228,14 +221,6 @@ class TestU2U:
                         u2u,
                         in_axes=(None, None, idx_in, None),
                         out_axes=idx_out,
-                    )
-                elif is_torch:
-                    import torch
-
-                    u2u_vmap = torch.vmap(
-                        u2u,
-                        in_dims=(None, None, idx_in, None),
-                        out_dims=idx_out,
                     )
                 else:
                     raise ValueError("Unknown case encountered.")
@@ -264,8 +249,7 @@ class TestU2U:
         # Since u2u() is linear in `w` -> jvp(u2u,(w,),(v,)) == u2u(v) [w does not matter]
 
         is_jax = array_backend.name.startswith("jax-")
-        is_torch = array_backend.name.startswith("torch-")
-        if not (is_jax or is_torch):
+        if not is_jax:
             pytest.skip()
 
         primal, primal_out_gt = self._generate_io(
@@ -287,10 +271,6 @@ class TestU2U:
             import jax
 
             primal_out, tangent_out = jax.jvp(_u2u, (primal,), (tangent,))
-        elif is_torch:
-            import torch
-
-            primal_out, tangent_out = torch.func.jvp(_u2u, (primal,), (tangent,))
         else:
             raise ValueError("Unknown case encountered.")
 
@@ -314,8 +294,7 @@ class TestU2U:
         # can VJP u2u() calls.
 
         is_jax = array_backend.name.startswith("jax-")
-        is_torch = array_backend.name.startswith("torch-")
-        if not (is_jax or is_torch):
+        if not is_jax:
             pytest.skip()
 
         primal, primal_out_gt = self._generate_io(
@@ -336,11 +315,6 @@ class TestU2U:
             import jax
 
             primal_out, f_vjp = jax.vjp(_u2u, primal)
-            (cotangent_out,) = f_vjp(cotangent)
-        elif is_torch:
-            import torch.func
-
-            primal_out, f_vjp = torch.func.vjp(_u2u, primal)
             (cotangent_out,) = f_vjp(cotangent)
         else:
             raise ValueError("Unknown case encountered.")
