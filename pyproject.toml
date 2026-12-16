@@ -18,46 +18,44 @@ dependencies = [
     "opt-einsum>=3,<4",
 ]
 
+[project.optional-dependencies]
+cpu_numpy = []
+cpu_jax = [
+    "fourier_toolkit[cpu_numpy]",
+    "jax>=0.12,<1",
+]
+gpu_cupy = [
+    "fourier_toolkit[cpu_numpy]",
+    "cupy-cuda13x>=13,<15",
+    "cufinufft>=2.6,<3",
+]
+gpu_jax = [
+    "fourier_toolkit[gpu_cupy]",
+    "jax[cuda13]>=0.12,<1",
+]
+dev_common = [
+    "sphinx>=9,<10",
+    "sphinxcontrib-bibtex>=2,<3",
+    "pytest>=9,<10",
+    "ipython",
+    "prek",
+    "ruff",
+    "scipy>=1,<2",
+    "ty",
+]
+dev_cpu = [
+    "fourier_toolkit[cpu_jax,dev_common]",
+]
+dev_gpu = [
+    "fourier_toolkit[gpu_jax,dev_common]",
+]
+
 [build-system]
 requires = [
     "hatchling",
     "hatch-vcs",
 ]
 build-backend = "hatchling.build"
-
-[dependency-groups]
-array_backend_cpu = [
-    "jax>=0.12,<1",
-]
-array_backend_gpu = [
-    "cupy-cuda13x>=13,<15",
-    "jax[cuda13]>=0.12,<1",
-    "cufinufft>=2.6,<3",
-]
-doc = [
-    "sphinx>=9,<10",
-    "sphinxcontrib-bibtex>=2,<3",
-]
-test = [
-    "pytest>=9,<10",
-    "scipy>=1,<2",
-]
-dev_common = [
-    { include-group = "doc" },
-    { include-group = "test" },
-    "ipython",
-    "prek",
-    "ruff",
-    "ty",
-]
-dev_cpu = [
-    { include-group = "dev_common" },
-    { include-group = "array_backend_cpu" },
-]
-dev_gpu = [
-    { include-group = "dev_common" },
-    { include-group = "array_backend_gpu" },
-]
 
 [tool.hatch.version]
 source = "vcs"
