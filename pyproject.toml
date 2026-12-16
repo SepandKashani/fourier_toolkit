@@ -24,14 +24,14 @@ cpu_jax = [
     "fourier_toolkit[cpu_numpy]",
     "jax>=0.12,<1",
 ]
-gpu_cupy = [
+gpu12_cupy = [
     "fourier_toolkit[cpu_numpy]",
-    "cupy-cuda13x>=13,<15",
+    "cupy-cuda12x>=13,<15",
     "cufinufft>=2.6,<3",
 ]
-gpu_jax = [
-    "fourier_toolkit[gpu_cupy]",
-    "jax[cuda13]>=0.12,<1",
+gpu12_jax = [
+    "fourier_toolkit[gpu12_cupy]",
+    "jax[cuda12]>=0.12,<1",
 ]
 dev_common = [
     "sphinx>=9,<10",
@@ -46,8 +46,8 @@ dev_common = [
 dev_cpu = [
     "fourier_toolkit[cpu_jax,dev_common]",
 ]
-dev_gpu = [
-    "fourier_toolkit[gpu_jax,dev_common]",
+dev_gpu12 = [
+    "fourier_toolkit[gpu12_jax,dev_common]",
 ]
 
 [build-system]
