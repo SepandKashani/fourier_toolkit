@@ -20,13 +20,17 @@ Setup
 
 .. code-block:: bash
 
-   # user install
-   pip install fourier_toolkit@git+https://github.com/SepandKashani/fourier_toolkit.git
+   # user install (choose one of the following)
+   pip install "fourier_toolkit[cpu_numpy] @ git+https://github.com/SepandKashani/fourier_toolkit.git"
+   pip install "fourier_toolkit[cpu_jax]   @ git+https://github.com/SepandKashani/fourier_toolkit.git"
+   pip install "fourier_toolkit[gpu_cupy]  @ git+https://github.com/SepandKashani/fourier_toolkit.git"
+   pip install "fourier_toolkit[gpu_jax]   @ git+https://github.com/SepandKashani/fourier_toolkit.git"
+
 
    # developer install
    git clone https://github.com/SepandKashani/fourier_toolkit.git
    cd fourier_toolkit/
-   uv sync --group dev_cpu  # or `dev_gpu`
+   uv sync --extra dev_cpu  # or `dev_gpu`
    uv run prek install
 
    # run test suite
