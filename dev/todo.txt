@@ -1,2 +1,11 @@
 - nufft.py, test_nufft.py
   + Add differentiability in (x,v)
+
+- test_nufft.py
+  + finufft_kwargs() contains
+      ("allow_tol_too_small", 1),  # warn instead of hard fail
+      ("showwarn", 1),  # but still complain if eps not achievable
+    but these options are not available on the GPU.
+    If run as-is, tests will fail for GPU inputs.
+
+    Think about suitable change *in test suite* to work around this.
