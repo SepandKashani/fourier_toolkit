@@ -17,7 +17,7 @@ const initialiseBizStyle = () => {
 }
 
 window.addEventListener("resize",
-  () => (document.querySelector("li.nav-item-0 a").innerText = (window.innerWidth <= 776) ? "Top" : "Fourier Toolkit 0.4.10.dev10 documentation")
+  () => (document.querySelector("li.nav-item-0 a").innerText = (window.innerWidth <= 776) ? "Top" : "Fourier Toolkit 0.5.1.dev7 documentation")
 )
 
 if (document.readyState !== "loading") initialiseBizStyle()
