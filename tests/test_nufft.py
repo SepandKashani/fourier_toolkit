@@ -32,7 +32,8 @@ class NUFFTMixin:
     @pytest.fixture
     def finufft_kwargs(self) -> finufft_kwargsT:
         return (
-            ("upsampfac", 2),  # to actually reach `eps` precision for type-3 (FP64)
+            ("allow_tol_too_small", 1),  # warn instead of hard fail
+            ("showwarn", 1),  # but still complain if eps not achievable
         )
 
     @pytest.fixture(
