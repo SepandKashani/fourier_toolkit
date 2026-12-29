@@ -6,7 +6,7 @@ The type hints
 (:py:obj:`~fourier_toolkit.typing.ArrayR`,
 :py:obj:`~fourier_toolkit.typing.ArrayC`,
 :py:obj:`~fourier_toolkit.typing.ArrayRC`)
-used throughout the API denote placeholders for any array object compliant with the `Python array API standard <https://data-apis.org/array-api/latest/>`_: their goal is to guide the reader when reading the docstrings, and not to perform runtime type-checking.
+used throughout the API denote placeholders for an array object compliant with the `Python array API standard <https://data-apis.org/array-api/latest/>`_: their goal is to guide the reader when reading the docstrings, and not to perform runtime type-checking.
 
 The API is tested against the following array backends, unless noted otherwise:
 
