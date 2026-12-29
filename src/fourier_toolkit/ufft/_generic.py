@@ -59,7 +59,8 @@ class _U2U:
             M = x_spec.num[d]
             N = v_spec.num[d]
 
-            if (M == N) and math.isclose(abs(dx * dv) * N, 1):
+            L_min, L_max = self._fft_vs_czt_bounds(M, N)
+            if np.any(np.isclose(abs(dx * dv) * np.arange(L_min, L_max + 1), 1)):
                 fft_axes.append(d)
             else:
                 czt_axes.append(d)
@@ -122,9 +123,9 @@ class _U2U:
         ax_fft: tuple[int]
             Permutation tuple to move FFT axes to end of `y`.
         Cp: ArrayC
-            (N1,),...,(ND,) pre-FFT modulation vectors.
+            (M1,),...,(MD,) pre-FFT modulation vectors.
         fft: callable
-            Computes fft/ifft along required axes.
+            Computes (pad -> fft/ifft -> trim) along required axes.
         Bp: ArrayC
             (N1,),...,(ND,) post-FFT modulation vectors.
         ax_ifft: tuple[int]
@@ -146,22 +147,35 @@ class _U2U:
         D_fft = len(self.cfg.fft_axes)
         neg_axes = []  # '-' exponent axes
         pos_axes = []  # '+' exponent axes
+        pad_width = [(0, 0)] * (y.ndim - D_fft)  # stack dimensions
+        extract = []
         for d in range(D_fft):
             ax = self.cfg.fft_axes
             dx = self.cfg.x_spec.step
+            nx = self.cfg.x_spec.num
             dv = self.cfg.v_spec.step
+            nv = self.cfg.v_spec.num
 
-            if dx[ax[d]] * dv[ax[d]] > 0:
+            dxdv = dx[ax[d]] * dv[ax[d]]
+            if dxdv > 0:
                 neg_axes.append(-D_fft + d)
             else:
                 pos_axes.append(-D_fft + d)
 
+            L_min, L_max = self._fft_vs_czt_bounds(nx[ax[d]], nv[ax[d]])
+            candidates = np.arange(L_min, L_max + 1)
+            L = candidates[np.isclose(abs(dxdv) * candidates, 1)].item()
+            pad_width.append((0, L - nx[ax[d]]))
+
+            extract.append(slice(0, nv[ax[d]]))
+
         def fft(x: ftkt.ArrayRC) -> ftkt.ArrayC:
-            y = x
+            y = aae.pad(x, pad_width)
             if neg_axes:
                 y = xp.fft.fftn(y, axes=neg_axes, norm="backward")
             if pos_axes:
                 y = xp.fft.ifftn(y, axes=pos_axes, norm="forward")
+            y = y[..., *extract]
             return y
 
         # Build modulation vectors (Cp, Bp)
