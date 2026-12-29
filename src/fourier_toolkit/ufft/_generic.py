@@ -158,8 +158,10 @@ class _U2U:
 
         def fft(x: ftkt.ArrayRC) -> ftkt.ArrayC:
             y = x
-            y = xp.fft.fftn(y, axes=neg_axes, norm="backward")
-            y = xp.fft.ifftn(y, axes=pos_axes, norm="forward")
+            if neg_axes:
+                y = xp.fft.fftn(y, axes=neg_axes, norm="backward")
+            if pos_axes:
+                y = xp.fft.ifftn(y, axes=pos_axes, norm="forward")
             return y
 
         # Build modulation vectors (Cp, Bp)
