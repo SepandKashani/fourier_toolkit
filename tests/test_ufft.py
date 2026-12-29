@@ -1,3 +1,5 @@
+import math
+
 import array_api_compat as aac
 import numpy as np
 import pytest
@@ -6,7 +8,7 @@ import scipy.signal as sps
 import fourier_toolkit.typing as ftkt
 import fourier_toolkit.util as ftku
 from fourier_toolkit import u2u  # test as exposed to user
-from fourier_toolkit.ufft._generic import _CZT
+from fourier_toolkit.ufft._generic import _CZT, _U2U
 from fourier_toolkit.util.metric import fp_atol
 
 from . import conftest as ct
@@ -403,15 +405,29 @@ class TestU2U:
 class TestU2USpecialCase(TestU2U):
     # Special U2U case where all (x_spec, v_spec) axes permit single-FFT algorithm.
 
+    @pytest.fixture(params=[True, False])
+    def same_size(self, request) -> bool:
+        return request.param
+
     @pytest.fixture
-    def xv_spec(self, space_dim) -> tuple[ftku.UniformSpec]:
+    def xv_spec(self, space_dim, same_size) -> tuple[ftku.UniformSpec]:
         rng = np.random.default_rng()
+
         x0 = rng.standard_normal(space_dim)
         v0 = rng.standard_normal(space_dim)
-        M = rng.integers(1, 7, space_dim)
-        N = M.copy()
+        if same_size:
+            M = rng.integers(1, 7, space_dim)
+            N = M
+            L = M
+        else:
+            M = rng.integers(1, 7, space_dim)
+            N = rng.integers(2, 20, space_dim)
+            L = np.zeros(space_dim, dtype=int)
+            for d in range(space_dim):
+                L_min, L_max = _U2U._fft_vs_czt_bounds(M[d], N[d])
+                L[d] = rng.integers(L_min, L_max + 1)
         dx = rng.uniform(1e-3, 2, space_dim)
-        dv = 1 / (N * dx)
+        dv = 1 / (L * dx)
         dx *= rng.choice([-1, +1], space_dim)
         dv *= rng.choice([-1, +1], space_dim)
 
@@ -435,25 +451,38 @@ class TestU2UMixCase(TestU2U):
     def space_dim(self, request) -> int:
         return request.param
 
+    @pytest.fixture(params=[True, False])
+    def same_size(self, request) -> bool:
+        return request.param
+
     @pytest.fixture
-    def xv_spec(self, space_dim) -> tuple[ftku.UniformSpec]:
+    def xv_spec(self, space_dim, same_size) -> tuple[ftku.UniformSpec]:
         rng = np.random.default_rng()
 
         # all axes work with single-FFT
         x0 = rng.standard_normal(space_dim)
         v0 = rng.standard_normal(space_dim)
-        M = rng.integers(1, 7, space_dim)
-        N = M.copy()
+        if same_size:
+            M = rng.integers(1, 7, space_dim)
+            N = M
+            L = M
+        else:
+            M = rng.integers(1, 7, space_dim)
+            N = rng.integers(2, 20, space_dim)
+            L = np.zeros(space_dim, dtype=int)
+            for d in range(space_dim):
+                L_min, L_max = _U2U._fft_vs_czt_bounds(M[d], N[d])
+                L[d] = rng.integers(L_min, L_max + 1)
         dx = rng.uniform(1e-3, 2, space_dim)
-        dv = 1 / (N * dx)
+        dv = 1 / (L * dx)
         dx *= rng.choice([-1, +1], space_dim)
         dv *= rng.choice([-1, +1], space_dim)
 
-        # now replace some axes (dv,N) at random to use CZT
+        # now replace some axes (N,) at random to use CZT
         axes = rng.integers(space_dim, size=max(1, space_dim - 1))
         for ax in axes:
-            dv[ax] = rng.uniform(5, 5.5)
-            N[ax] += rng.integers(2)  # randomly increase length, or not
+            _, L_max = _U2U._fft_vs_czt_bounds(M[ax], N[ax])
+            N[ax] = L_max + rng.integers(3, 7)  # randomly increase length
 
         x_spec = ftku.UniformSpec(start=x0, step=dx, num=M)
         v_spec = ftku.UniformSpec(start=v0, step=dv, num=N)
