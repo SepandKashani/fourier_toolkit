@@ -8,7 +8,7 @@ import scipy.signal as sps
 import fourier_toolkit.typing as ftkt
 import fourier_toolkit.util as ftku
 from fourier_toolkit import u2u  # test as exposed to user
-from fourier_toolkit.ufft._generic import _CZT
+from fourier_toolkit.ufft._generic import _CZT, _U2U
 from fourier_toolkit.util.metric import fp_atol
 
 from . import conftest as ct
@@ -420,14 +420,11 @@ class TestU2USpecialCase(TestU2U):
             N = M
             L = M
         else:
-            # L engineered to satisfy
-            #   max(M, N) <= L <= 1.9 next_fast_len(M + N - 1)
             M = rng.integers(1, 7, space_dim)
             N = rng.integers(2, 20, space_dim)
             L = np.zeros(space_dim, dtype=int)
             for d in range(space_dim):
-                L_min = max(M[d], N[d])
-                L_max = math.ceil(1.9 * ftku.next_fast_len(M[d] + N[d] - 1))
+                L_min, L_max = _U2U._fft_vs_czt_bounds(M[d], N[d])
                 L[d] = rng.integers(L_min, L_max + 1)
         dx = rng.uniform(1e-3, 2, space_dim)
         dv = 1 / (L * dx)
@@ -470,14 +467,11 @@ class TestU2UMixCase(TestU2U):
             N = M
             L = M
         else:
-            # L engineered to satisfy
-            #   max(M, N) <= L <= 1.9 next_fast_len(M + N - 1)
             M = rng.integers(1, 7, space_dim)
             N = rng.integers(2, 20, space_dim)
             L = np.zeros(space_dim, dtype=int)
             for d in range(space_dim):
-                L_min = max(M[d], N[d])
-                L_max = math.ceil(1.9 * ftku.next_fast_len(M[d] + N[d] - 1))
+                L_min, L_max = _U2U._fft_vs_czt_bounds(M[d], N[d])
                 L[d] = rng.integers(L_min, L_max + 1)
         dx = rng.uniform(1e-3, 2, space_dim)
         dv = 1 / (L * dx)
@@ -487,7 +481,7 @@ class TestU2UMixCase(TestU2U):
         # now replace some axes (N,) at random to use CZT
         axes = rng.integers(space_dim, size=max(1, space_dim - 1))
         for ax in axes:
-            L_max = math.ceil(1.9 * ftku.next_fast_len(M[ax] + N[ax] - 1))
+            _, L_max = _U2U._fft_vs_czt_bounds(M[ax], N[ax])
             N[ax] = L_max + rng.integers(3, 7)  # randomly increase length
 
         x_spec = ftku.UniformSpec(start=x0, step=dx, num=M)

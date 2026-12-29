@@ -258,6 +258,28 @@ class _U2U:
 
         return ax_czt, czt, B, ax_iczt
 
+    @staticmethod
+    def _fft_vs_czt_bounds(M: int, N: int) -> tuple[int, int]:
+        """
+        A U->U transform can still be done with 1 FFT instead of 1 CZT, even if (M != N).
+
+        This function returns a range of transform lengths for which the single-FFT algorithm is runtime-preferable to the CZT, provided (dx dv) is suitable.
+
+        Returns
+        -------
+        L_min, L_max: int
+            {L_min,...,L_max} candidate FFT lengths.
+        """
+        K = ftku.next_fast_len(M + N - 1)
+
+        L_min = max(M, N)
+        L_max = ftku.next_fast_len(
+            # the factor 1.9 comes from determining asymptotic runtime cross-over
+            # of (1 FFT length-L) vs (2 FFTs length-K)
+            math.ceil(1.9 * K)
+        )
+        return (L_min, L_max)
+
 
 class _CZT:
     r"""
